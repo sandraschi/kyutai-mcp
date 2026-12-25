@@ -34,6 +34,11 @@ export function MoshiTalkPage() {
     }
   };
 
+  // Moshi is not started with the backend; this page is where it is needed.
+  useEffect(() => {
+    void fetch("/api/moshi/service/ensure?wait_seconds=0", { method: "POST" }).then(refresh, refresh);
+  }, []);
+
   useEffect(() => {
     void refresh();
     const id = window.setInterval(() => void refresh(), 8000);

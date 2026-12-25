@@ -17,6 +17,14 @@ In **Settings → Moshi Service** (persisted to `webapp/backend/moshi-service-co
 - **Status:** `GET /api/moshi/service/status` — process state + HTTP GET probe to `http_url`.
 - **Logs:** `GET /api/moshi/service/logs` — tail of the service log file under `webapp/backend/logs/`.
 
+## When Moshi runs
+
+Moshi holds about 20 GB, so it only runs while it is needed:
+
+- **Start:** when you open the **Talk** page or press **Start Moshi**. It does not start with the backend. Set `KYUTAI_AUTO_START_MOSHI=1` to bring that back.
+- **Idle:** it stops after 30 minutes without a connected client. Change this with `KYUTAI_MOSHI_IDLE_MINUTES` (`0` = never).
+- **Exit:** it stops when the backend or MCP server that started it ends, also when that process is killed (Windows).
+
 First boot may **download large weights**; the HTTP probe stays **down** until the server listens.
 
 ## Talk page vs Moshi UI

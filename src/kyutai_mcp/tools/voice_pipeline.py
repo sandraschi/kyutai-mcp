@@ -20,6 +20,8 @@ from typing import Any
 
 import httpx
 
+from kyutai_mcp.moshi_lifecycle import supervise
+
 # ---------------------------------------------------------------------------
 # Session store (in-memory, thread-safe)
 # ---------------------------------------------------------------------------
@@ -598,6 +600,7 @@ def moshi_service_start_impl() -> dict[str, Any]:
             bufsize=1,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
         )
+        supervise(proc, _moshi_http_url)
         _moshi_proc = proc
         _moshi_log_path = str(log_path)
         _moshi_started_at_ms = started_at_ms

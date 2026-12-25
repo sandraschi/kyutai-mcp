@@ -17,6 +17,7 @@ dependencies = [
   "nvidia-ml-py>=12.560.30; platform_system == 'Windows' or platform_system == 'Linux'",
   "aiohttp>=3.10.5,<3.12",
   "moshi>=0.2.13",
+  "psutil>=6.0.0",
   "torch>=2.5.0",
 ]
 

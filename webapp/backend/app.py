@@ -35,6 +35,7 @@ from kyutai_mcp.backends.pocket_tts import pocket_tts_synthesize
 from kyutai_mcp.backends.unmute import unmute_status
 from kyutai_mcp.config import DEFAULT_CONFIG
 from kyutai_mcp.moshi_discovery import apply_discovered_if_needed, discover_moshi, validate_config
+from kyutai_mcp.moshi_lifecycle import supervise
 from kyutai_mcp.server import moshi_ops_impl
 from kyutai_mcp.tools.voice_pipeline import moshi_service_status_impl
 
@@ -336,6 +337,7 @@ def _moshi_service_start_sync(*, force: bool = False) -> dict[str, Any]:
             bufsize=1,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
         )
+        supervise(proc, _moshi_config.http_url)
         _moshi_state.proc = proc
         _moshi_state.log_path = str(log_path)
         _moshi_state.started_at_ms = started_at_ms
@@ -347,7 +349,8 @@ def _moshi_service_start_sync(*, force: bool = False) -> dict[str, Any]:
 def _schedule_moshi_autostart() -> None:
     def _worker() -> None:
         discovery = _apply_moshi_discovery()
-        if os.environ.get("KYUTAI_AUTO_START_MOSHI", "1") == "0":
+        # Off by default: Moshi holds about 20 GB, and most backend starts never use it.
+        if os.environ.get("KYUTAI_AUTO_START_MOSHI", "0") != "1":
             return
         validation = discovery.get("validation", {})
         if not validation.get("ready_to_start"):

@@ -4,6 +4,13 @@ All notable changes to **kyutai-mcp** will be documented in this file.
 
 ## [Unreleased] — 2026-07-13
 
+### Changed
+- Moshi no longer starts with the backend or when the Home page opens. It starts from the Talk page or the Start button. `KYUTAI_AUTO_START_MOSHI=1` restores autostart
+- Moshi stops after 30 minutes without a client (`KYUTAI_MOSHI_IDLE_MINUTES`)
+
+### Fixed
+- Moshi kept running, holding about 20 GB, after the backend or MCP server that started it had ended
+
 ### Added
 - Tool annotations: `READ_ONLY` for `moshi_ops`, `kyutai_backends`
 - Docstring SOTA: `## Return Format`, `## Examples` on all 3 tools; removed `Args:` blocks

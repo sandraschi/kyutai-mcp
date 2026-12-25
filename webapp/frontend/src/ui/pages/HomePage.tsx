@@ -167,10 +167,6 @@ export function HomePage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    void fetch("/api/moshi/service/ensure?wait_seconds=0", { method: "POST" });
-  }, []);
-
-  useEffect(() => {
     const run = async () => {
       try {
         const [hRes, mRes, gRes] = await Promise.allSettled([

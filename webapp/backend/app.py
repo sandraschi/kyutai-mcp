@@ -1000,7 +1000,9 @@ async def api_llm_models(
 @app.post("/api/shutdown")
 async def api_shutdown() -> dict[str, Any]:
     """Graceful self-termination."""
-    import asyncio, os, logging
+    import asyncio
+    import logging
+    import os
     logging.getLogger(__name__).warning("Server shutting down via /api/shutdown")
     async def _delayed():
         await asyncio.sleep(1)
